@@ -71,7 +71,7 @@ fi
     --saida "$SAIDA" \
     --produto launcher \
     --nome "UTSim Launcher" \
-    --descricao "Instala e atualiza os aplicativos da família UTSim" \
+    --descricao "Instala e atualiza os aplicativos UTSim" \
     --autor "UTSim" \
     --versao "$VERSAO" \
     --canal "$CANAL" \
