@@ -1,10 +1,6 @@
 # Traduction automatique, en attente de relecture humaine.
 # Tradução automática, aguardando revisão humana.
 
-## abertura.rs
-
-abertura-familia_de_apps = FAMILLE D'APPLICATIONS
-
 ## catalogo.rs
 
 catalogo-simulacao_de_processos = Simulation de processus
@@ -33,7 +29,6 @@ janela-lista_de_versoes_atualizada = Liste des versions mise à jour.
 janela-mostrando_a_ultima_lista_baixada = {" "}Affichage de la dernière liste téléchargée.
 janela-atualizando_o_launcher_ele_reabre = Mise à jour du lanceur ; il se rouvre tout seul.
 janela-download_cancelado_ele_continua_de = Téléchargement annulé ; il reprendra là où il s'est arrêté la prochaine fois.
-janela-familia_de_apps = FAMILLE D'APPLICATIONS
 janela-codigo_de_acesso = Code d'accès
 janela-digite_o_codigo_que_voce = Saisissez le code reçu de l'auteur. Il comporte 20 lettres et chiffres, comme ABCD-EFGH-JKMN-PQRS-TVWX.
 janela-continuar = Continuer

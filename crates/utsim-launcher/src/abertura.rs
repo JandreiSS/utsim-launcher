@@ -6,7 +6,6 @@
 //! The timeline is a pure function of time, [`intro_frame`], so it is tested without a
 //! window; [`pintar`] only draws a frame of it.
 
-use crate::texto::tx;
 use std::f32::consts::TAU;
 
 use eframe::egui::{self, Color32, Mesh, Painter, Pos2, Rect, Shape, Stroke, Vec2, pos2, vec2};
@@ -37,8 +36,6 @@ pub struct IntroState {
     pub letters: f32,
     /// Opacity of the wordmark as a whole (fades out at the end).
     pub mark_alpha: f32,
-    /// Opacity of "FAMÍLIA DE APPS".
-    pub tagline_alpha: f32,
     /// Flight of the app icons: 0 gathered under the logo, 1 in their grid places.
     pub icons: f32,
     /// Opacity of the flying icons.
@@ -92,7 +89,6 @@ pub fn intro_frame(t: f32) -> IntroState {
             sweep: None,
             letters: MARCA.len() as f32,
             mark_alpha: 0.0,
-            tagline_alpha: 0.0,
             icons: 1.0,
             icons_alpha: 0.0,
             done: true,
@@ -110,7 +106,6 @@ pub fn intro_frame(t: f32) -> IntroState {
         sweep: (sweep_t > 0.0 && sweep_t < 1.0).then(|| ease_in_out_cubic(sweep_t)),
         letters: MARCA.len() as f32 * span(t, 0.55, 1.45),
         mark_alpha: 1.0 - fade_out,
-        tagline_alpha: ease_out_cubic(span(t, 1.45, 1.95)) * (1.0 - fade_out),
         icons: span(t, 2.3, 3.1),
         icons_alpha: ease_out_cubic(span(t, 1.75, 2.15)) * (1.0 - span(t, 3.1, DURACAO)),
         done: false,
@@ -308,7 +303,6 @@ pub fn pintar(p: &Painter, screen: Rect, s: &IntroState, voos: &[Voo]) {
         .collect();
     let total: f32 = widths.iter().sum::<f32>() + spacing * (widths.len() as f32 - 1.0);
     let mut x = c.x - total / 2.0;
-    let mut mark_rect = Rect::NOTHING;
     for (k, ch) in MARCA.chars().enumerate() {
         let shown = clamp01(s.letters - k as f32);
         if shown > 0.0 && s.mark_alpha > 0.0 {
@@ -319,7 +313,6 @@ pub fn pintar(p: &Painter, screen: Rect, s: &IntroState, voos: &[Voo]) {
                 Color32::WHITE.gamma_multiply(ease_out_cubic(shown) * s.mark_alpha),
             );
             let pos = pos2(x, mark_y - g.size().y / 2.0 + rise);
-            mark_rect = mark_rect.union(Rect::from_min_size(pos, g.size()));
             p.galley(pos, g, Color32::WHITE);
         }
         x += widths[k] + spacing;
@@ -353,27 +346,6 @@ pub fn pintar(p: &Painter, screen: Rect, s: &IntroState, voos: &[Voo]) {
         };
         p.add(Shape::mesh(band(half, 0.10)));
         p.add(Shape::mesh(band(half * 0.25, 0.22)));
-    }
-
-    // Family line.
-    if s.tagline_alpha > 0.0 {
-        let job = familia::espacado(
-            tx("abertura-familia_de_apps"),
-            familia::mono((size * 0.3).clamp(11.0, 15.0)),
-            cores::TEXTO_FRACO.gamma_multiply(s.tagline_alpha),
-            4.0,
-        );
-        let g = p.layout_job(job);
-        let y = if mark_rect.is_positive() {
-            mark_rect.bottom()
-        } else {
-            mark_y + size * 0.5
-        };
-        p.galley(
-            pos2(c.x - g.size().x / 2.0, y + size * 0.45),
-            g,
-            Color32::WHITE,
-        );
     }
 
     // Icons: gathered in a row under the wordmark, then flying to their grid places.
@@ -468,7 +440,6 @@ mod tests {
                 s.ui_alpha,
                 s.gear_alpha,
                 s.mark_alpha,
-                s.tagline_alpha,
                 s.icons_alpha,
             ] {
                 assert!((0.0..=1.0).contains(&v), "{s:?}");

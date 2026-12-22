@@ -1,8 +1,4 @@
 
-## abertura.rs
-
-abertura-familia_de_apps = APP FAMILY
-
 ## catalogo.rs
 
 catalogo-simulacao_de_processos = Process simulation
@@ -31,7 +27,6 @@ janela-lista_de_versoes_atualizada = Release list updated.
 janela-mostrando_a_ultima_lista_baixada = {" "}Showing the last downloaded list.
 janela-atualizando_o_launcher_ele_reabre = Updating the launcher; it will reopen by itself.
 janela-download_cancelado_ele_continua_de = Download canceled; it will resume where it left off next time.
-janela-familia_de_apps = APP FAMILY
 janela-codigo_de_acesso = Access code
 janela-digite_o_codigo_que_voce = Enter the code you received from the author. It has 20 letters and numbers, like ABCD-EFGH-JKMN-PQRS-TVWX.
 janela-continuar = Continue

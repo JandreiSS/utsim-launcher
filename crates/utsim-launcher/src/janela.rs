@@ -608,21 +608,12 @@ impl App {
         );
         ui.scope_builder(UiBuilder::new().max_rect(col), |ui| {
             ui.spacing_mut().item_spacing.y = 10.0;
-            ui.horizontal(|ui| {
-                ui.label(familia::espacado(
-                    "UTSIM",
-                    familia::negrito(22.0),
-                    paleta().branco,
-                    4.0,
-                ));
-                ui.add_space(12.0);
-                ui.label(familia::espacado(
-                    tx("janela-familia_de_apps"),
-                    familia::mono(11.0),
-                    paleta().texto_fraco,
-                    2.5,
-                ));
-            });
+            ui.label(familia::espacado(
+                "UTSIM",
+                familia::negrito(22.0),
+                paleta().branco,
+                4.0,
+            ));
             ui.add_space(18.0);
             familia::rotulo(
                 ui,
@@ -756,25 +747,10 @@ impl App {
                 Color32::WHITE,
             );
         }
-        let mark = familia::pintar_texto(
+        familia::pintar_texto(
             &p,
             pos2(logo.right() + 12.0, r.center().y),
             familia::espacado("UTSIM", familia::negrito(17.0), paleta().branco, 3.5),
-        );
-        let x = mark.right() + 22.0;
-        p.line_segment(
-            [pos2(x, r.top()), pos2(x, r.bottom() - 1.0)],
-            Stroke::new(1.0, paleta().linha),
-        );
-        familia::pintar_texto(
-            &p,
-            pos2(x + 16.0, r.center().y),
-            familia::espacado(
-                tx("janela-familia_de_apps"),
-                familia::mono(11.0),
-                paleta().texto_fraco,
-                2.6,
-            ),
         );
 
         let gear = Rect::from_min_size(pos2(r.right() - TOP_H, r.top()), vec2(TOP_H, TOP_H - 1.0));
