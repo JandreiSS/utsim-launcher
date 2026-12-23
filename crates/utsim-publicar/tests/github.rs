@@ -316,6 +316,9 @@ fn manifest_url_and_repos() {
         "estatistica",
         "ensino",
         "produto",
+        "ambiental",
+        "logistica",
+        "fluxogramas",
     ] {
         assert!(github::repo_for(p).is_some(), "{p}");
     }

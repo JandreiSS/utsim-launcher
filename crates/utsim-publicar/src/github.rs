@@ -45,6 +45,8 @@ pub fn repo_for(product: &str) -> Option<&'static str> {
         "ensino" => "utsim-ensino",
         "produto" => "utsim-produto",
         "ambiental" => "utsim-ambiental",
+        "logistica" => "utsim-logistica",
+        "fluxogramas" => "utsim-fluxogramas",
         _ => return None,
     })
 }
